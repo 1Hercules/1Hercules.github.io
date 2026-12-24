@@ -4,89 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lafonte Pronto</title>
-<meta name="claude:search" content="Kalkulator probabilitas pertandingan sepak bola dengan simulasi Monte Carlo. Masukkan rata-rata liga dan gol lima laga terakhir untuk melihat peluang 1X2, over/under 2,5, BTTS, dan odds wajar.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,600;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Kalkulator probabilitas sepak bola dengan simulasi Monte Carlo untuk laga domestik dan internasional. Menampilkan peluang 1X2, over/under 2,5, BTTS, dan odds wajar. Tema hitam dan merah.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,600;0,700;0,900;1,300;1,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--red:#d71b23;--mut:#b9b9b9;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font:300 15px/1.4 Inter,system-ui,sans-serif}
-main{max-width:1360px;margin:auto;padding:72px 40px}
-h1{color:var(--red);font-size:clamp(36px,5vw,56px);font-weight:900;margin:0;line-height:1.1}
-.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;color:var(--mut);border-bottom:2px solid var(--red);padding-bottom:20px}
-.sub{font-style:italic;font-size:21px;line-height:1.35}
-.m{border-bottom:1px solid #aaa;padding:26px 0 14px}
-.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
-@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr)}}
-.in{display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1.3fr .7fr;gap:16px 12px}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#101010;color:#fff;font:300 15px/1.4 Inter,system-ui,sans-serif}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 40px}
+header{background:linear-gradient(135deg,var(--red),#121010);padding:44px 0 24px}
+header+div{height:10px;background:linear-gradient(90deg,#101010,var(--red))}
+h1{font:italic 900 clamp(38px,5vw,54px)/1.1 Inter,system-ui,sans-serif;margin:0;text-shadow:0 6px 10px #0007}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.sub{font-style:italic;font-size:16px}
+main{flex:1;padding-top:28px;padding-bottom:40px}
+footer{padding:10px;text-align:center;background:linear-gradient(90deg,#141010,var(--red))}
+.m{padding:20px 0;border-bottom:1px solid;border-image:linear-gradient(90deg,var(--red),#0000) 1}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 46px;gap:16px}
+.x{background:#1d1d1d;border-radius:3px;font:700 24px Inter,sans-serif;color:#fff}
+@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr)}.x{height:40px}}
+.in{display:grid;grid-template-columns:var(--kol);gap:16px 12px;align-items:end}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}
 label,.lam{display:block;font-size:14px;color:var(--mut)}
 .lam b{display:block;color:#fff;font-weight:300;font-size:20px;padding:2px 0}
-@media(max-width:640px){main{padding:32px 16px}.in{grid-template-columns:1fr 1fr}.in>*:nth-child(5n+1){grid-column:span 2}}
-input,textarea{display:block;width:100%;font:300 20px Inter,system-ui,sans-serif;color:#fff;background:none;border:0;border-bottom:1px solid transparent;padding:2px 0}
-input:hover{border-color:#444}
+@media(max-width:640px){.wrap{padding:0 16px}.in{grid-template-columns:1fr 1fr}.in>.nama{grid-column:span 2}}
+input,textarea,select{font:300 20px Inter,system-ui,sans-serif;color:#fff;background:none;border:0}
+input,textarea{display:block;width:100%;border-bottom:1px solid #3a3a3a;padding:2px 0}
 input:focus,textarea:focus{outline:0;border-color:var(--red)}
+select{font-size:15px;color:var(--mut);cursor:pointer;margin-bottom:14px;appearance:none;padding:2px 0}
+option{background:#1d1d1d;color:#fff}
 textarea{border:1px solid #444;font-size:14px;padding:8px}
-.t{overflow-x:auto;background:#fff;color:#000;border-radius:4px}
-table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
-th{font-weight:300;padding:6px 6px 0}
-td{font-weight:700;font-size:17px;padding:14px 6px;white-space:nowrap}
+.t{overflow-x:auto;background:#fff;color:#000;border-radius:4px;align-self:stretch}
+table{width:100%;height:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th{font-weight:300;padding:6px 4px 0}
+td{font-weight:700;font-size:16px;padding:12px 4px;white-space:nowrap}
 tr:last-child td{border-top:1.5px solid #000}
 td.hi{color:var(--red)}
-button{font:italic 300 16px Inter,system-ui,sans-serif;background:none;border:0;color:var(--mut);padding:8px 0;cursor:pointer}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.row{display:flex;gap:40px;align-items:center;flex-wrap:wrap;padding-top:20px}
+button{font:italic 300 16px Inter,system-ui,sans-serif;background:none;border:0;color:var(--mut);padding:8px;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding-top:20px}
 #run{background:var(--red);color:#fff;font:600 20px Inter,system-ui,sans-serif;padding:10px 16px;border-radius:2px}
 #run:disabled{opacity:.5}
-summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:12px}
 p{color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
-<main>
-<h1>Lafonte Pronto</h1>
-<div class="head"><div class="sub">Kalkulator Probabilitas Monte Carlo<br>50.000 Simulasi</div><div>By 1Hercules</div></div>
+<header><div class="wrap"><h1>Lafonte Pronto</h1><div class="head"><div class="sub">Kalkulator Probabilitas Monte Carlo<br>50.000 Simulasi</div><div>By 1Hercules</div></div></div></header>
+<div></div>
+<main class="wrap">
 <div id="list"></div>
 <div class="row"><button id="run">Jalankan</button><button id="add">+ Tambah Laga</button></div>
 <p id="msg" role="status"></p>
-<details><summary>Tempel dari spreadsheet / kembalikan contoh</summary>
-<p>Salin kolom A sampai H (atau A sampai W) tanpa baris judul, lalu tempel. Isinya mengganti semua laga.</p>
-<textarea id="paste" rows="4" aria-label="Data dari spreadsheet"></textarea>
-<div class="row"><button id="imp">Masukkan data</button><button id="reset">Kembalikan contoh</button></div></details>
+<details><summary>Tempel dari spreadsheet (laga domestik)</summary>
+<p>Salin kolom A sampai H (atau A sampai W) tanpa baris judul. Isinya mengganti semua laga, dengan jumlah laga 5.</p>
+<textarea id="paste" rows="4" aria-label="Data dari spreadsheet"></textarea><button id="imp">Masukkan data</button></details>
 <p>Persentase di atas 60% berwarna merah. Baris bawah adalah odds wajar. Hasil adalah perkiraan model, bukan jaminan.</p>
 </main>
+<footer>SETOP JUDI ONLINE!!!</footer>
 <script>
-const F=[['Tim tuan rumah'],['Tim tamu'],['Rata gol liga kandang'],['Rata gol liga tandang'],['Gol tuan rumah'],['Kebobolan tuan rumah'],['Gol tamu'],['Kebobolan tamu'],['Skuad tuan rumah',1],['Skuad tamu',1],['Kebugaran tuan rumah',1],['Kebugaran tamu',1],['Ketidakpastian λ',.18],['Rho Dixon-Coles',-.08]];
-const sample=[['Ast Villa','Leeds Utd','1,58','1,25',7,6,4,5],['Everton','Sunderland','1,58','1,25',9,7,2,6],['Fulham','Brighton','1,58','1,25',3,6,2,3],['Ipswich','Brentford','1,58','1,25',6,9,9,6],['Spurs','Bournemouth','1,58','1,25',9,3,9,11]];
-const $=id=>document.getElementById(id),KEY='mc-laga';
-const full=r=>F.map((f,i)=>String(r[i]??''));
-let data;
-try{data=JSON.parse(localStorage.getItem(KEY)).map(full)}catch(e){}
-if(!data||!data.length)data=sample.map(full);
+const $=id=>document.getElementById(id),KEY='lp-laga';
+const L={h:'Home',a:'Away',lh:'Avg Liga Home',la:'Avg Liga Away',gh:'Goal Home',kh:'Kebobolan Home',ga:'Goal Away',ka:'Kebobolan Away',n:'Jumlah Laga',hk:'Liga Home: kandang',ht:'Liga Home: tandang',ak:'Liga Away: kandang',at:'Liga Away: tandang',uh:'Avg Internasional Home',ua:'Avg Internasional Away',sh:'Kekuatan Home',sa:'Kekuatan Away',skh:'Skuad Home',ska:'Skuad Away',fh:'Kebugaran Home',fa:'Kebugaran Away',unc:'Ketidakpastian λ',rho:'Rho Dixon-Coles'};
+const DEF={sh:1,sa:1,skh:1,ska:1,fh:1,fa:1,unc:.18,rho:-.08};
+const EX=['skh','ska','fh','fa','unc','rho'];
+const TIPE={
+ dom:{atas:['n'],baris:[['h','lh','gh','kh'],['a','la','ga','ka']],kol:'2.2fr 1.4fr 1fr 1.3fr .7fr',wajib:['n','lh','la'],
+  lambda:v=>[(v.gh/v.n)*(v.ka/v.n)/v.lh*v.skh*v.fh,(v.ga/v.n)*(v.kh/v.n)/v.la*v.ska*v.fa]},
+ int:{atas:['n','uh','ua','sh','sa'],baris:[['h','gh','kh','hk','ht'],['a','ga','ka','ak','at']],kol:'2fr 1fr 1.3fr 1.2fr 1.2fr .7fr',wajib:['n','uh','ua','sh','sa','hk','ht','ak','at'],
+  lambda:v=>[(v.gh/v.n/v.hk)*(v.ka/v.n/v.ak)*v.uh*(v.sh/v.sa)*v.skh*v.fh,(v.ga/v.n/v.at)*(v.kh/v.n/v.ht)*v.ua*(v.sa/v.sh)*v.ska*v.fa]}
+};
+let data=[],ui=[];
+try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x))data=x}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 function el(t,txt,p){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(p)p.append(e);return e}
-const NAMA=['Home','Away','Avg Liga Home','Avg Liga Away','Goal Home','Kebobolan Home','Goal Away','Kebobolan Away'];
-let ui=[];
 function clear(u){u.lam.forEach(e=>e.textContent='–');u.pc.forEach(e=>{e.textContent='–';e.className=''});u.od.forEach(e=>e.textContent='–')}
 function draw(){
  $('list').textContent='';ui=[];
  data.forEach((r,n)=>{
-  const s=el('section',null,$('list'));s.className='m';
-  const top=el('div',null,s);top.className='top';
-  const g=el('div',null,top);g.className='in';
+  const T=TIPE[r.t]||TIPE.dom,s=el('section',null,$('list'));s.className='m';
   const u={lam:[],pc:[],od:[]};ui.push(u);
-  const field=(i,label,parent)=>{const l=el('label',label,parent),x=el('input',null,l);x.value=r[i];if(i>1&&i<13)x.inputMode='decimal';if(F[i][1]!=null)x.placeholder=String(F[i][1]).replace('.',',');x.oninput=()=>{r[i]=x.value;save();clear(u)}};
-  [[0,2,4,5,'λ Home'],[1,3,6,7,'λ Away']].forEach(c=>{c.slice(0,4).forEach(i=>field(i,NAMA[i],g));const d=el('div',c[4],g);d.className='lam';u.lam.push(el('b',null,d))});
+  const pick=el('select',null,s);pick.setAttribute('aria-label','Pilih liga');
+  [['','Pilih Liga >'],['dom','Domestik >'],['int','Internasional >']].forEach(([v,t])=>{el('option',t,pick).value=v});
+  pick.value=r.t;pick.onchange=()=>{r.t=pick.value;save();draw()};
+  const field=(k,parent)=>{const l=el('label',L[k],parent),x=el('input',null,l);if(k==='h'||k==='a')l.className='nama';else x.inputMode=k==='rho'?'text':'decimal';x.value=r[k]??'';if(DEF[k]!=null)x.placeholder=String(DEF[k]).replace('.',',');x.oninput=()=>{r[k]=x.value;save();clear(u)}};
+  const at=el('div',null,s);at.className='g';T.atas.forEach(k=>field(k,at));
+  const top=el('div',null,s);top.className='top';
+  const g=el('div',null,top);g.className='in';g.style.setProperty('--kol',T.kol);
+  T.baris.forEach((c,i)=>{c.forEach(k=>field(k,g));const d=el('div',i?'λ Away':'λ Home',g);d.className='lam';u.lam.push(el('b',null,d))});
   const w=el('div',null,top);w.className='t';const t=el('table',null,w);
   const h=el('tr',null,t);['1','X','2','2,5 O','2,5 U','Ya','No'].forEach(x=>el('th',x,h));
   const a=el('tr',null,t),b=el('tr',null,t);
   for(let k=0;k<7;k++){u.pc.push(el('td',null,a));u.od.push(el('td',null,b))}
-  const d=el('details',null,s);el('summary','Faktor tambahan dan hapus laga',d);
-  const g2=el('div',null,d);g2.className='g';F.slice(8).forEach((f,k)=>field(k+8,f[0],g2));
-  const del=el('button','Hapus laga '+(n+1),d);del.onclick=()=>{data.splice(n,1);save();draw()};
+  const del=el('button','X',top);del.className='x';del.setAttribute('aria-label','Hapus laga '+(n+1));del.onclick=()=>{data.splice(n,1);save();draw()};
+  const d=el('details',null,s);el('summary','Faktor tambahan',d);const g2=el('div',null,d);g2.className='g';EX.forEach(k=>field(k,g2));
   clear(u);
  });
 }
-const num=v=>v.trim()===''?NaN:Number(v.trim().replace(',','.'));
+const num=v=>{v=String(v??'').trim();return v===''?NaN:Number(v.replace(',','.'))};
 function normal(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 function gamma(k,s){
  if(k<=0)return 0;
@@ -103,11 +117,8 @@ function dc(h,a,lh,la,r){
  if(h==1&&a==1)return Math.max(.1,1-r);
  return 1;
 }
-function sim(v){
+function sim(bh,ba,unc,rho){
  const RC=.075,PEN=.13,KONV=.78;
- const [lgH,lgA,gh,kh,ga,ka]=v.slice(0,6);
- const [sh,sa,fh,fa,unc,rho]=v.slice(6);
- const bh=(gh/5)*(ka/5)/lgH*sh*fh, ba=(ga/5)*(kh/5)/lgA*sa*fa;
  const oh=Math.max(.05,bh-PEN*KONV), oa=Math.max(.05,ba-PEN*KONV), shape=1/(unc*unc);
  let W=0,w1=0,wx=0,w2=0,wo=0,wb=0;
  for(let s=0;s<50000;s++){
@@ -131,30 +142,34 @@ function sim(v){
  return {bh,ba,p:[w1,wx,w2,wo,W-wo,wb,W-wb].map(x=>x/W)};
 }
 const f2=(x,d=2)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
-function show(u,res){
- u.lam[0].textContent=f2(res.bh);u.lam[1].textContent=f2(res.ba);
+function show(u,bh,ba,res){
+ u.lam[0].textContent=f2(bh);u.lam[1].textContent=f2(ba);
  res.p.forEach((p,i)=>{u.pc[i].textContent=f2(p*100,1)+'%';u.pc[i].className=p>.6?'hi':'';u.od[i].textContent=p>0?f2(1/p):'–'});
 }
 $('run').onclick=async()=>{
- ui.forEach(clear);$('run').disabled=true;
- const skip=[],rows=data.map(r=>r.slice());
- for(let n=0;n<rows.length;n++){
-  const r=rows[n],v=r.slice(2).map((t,i)=>{const x=num(t),def=F[i+2][1];return def!=null&&isNaN(x)?def:x});
-  if(!(v[10]>0))v[10]=.18;
-  if(!r[0].trim()||!r[1].trim()||!(v[0]>0)||!(v[1]>0)||!v.every(Number.isFinite)||v.slice(2,10).some(x=>x<0)){skip.push(n+1);continue}
-  $('msg').textContent='Menghitung laga '+(n+1)+' dari '+rows.length+'…';
+ const skip=[],rows=data.map(r=>({...r}));ui.forEach(clear);
+ const busy=b=>['run','add','imp'].forEach(i=>$(i).disabled=b);busy(true);$('list').inert=true;
+ for(let i=0;i<rows.length;i++){
+  const r=rows[i],T=TIPE[r.t];
+  if(!T){skip.push('laga '+(i+1)+' (liga belum dipilih)');continue}
+  const v={};Object.keys(L).forEach(k=>{const x=num(r[k]);v[k]=DEF[k]!=null&&isNaN(x)?DEF[k]:x});
+  if(!(v.unc>0))v.unc=.18;
+  const perlu=[...T.wajib,'gh','kh','ga','ka'];
+  if(!String(r.h??'').trim()||!String(r.a??'').trim()||perlu.some(k=>!(v[k]>=0))||T.wajib.some(k=>!(v[k]>0))||![...EX,...perlu].every(k=>Number.isFinite(v[k]))){skip.push('laga '+(i+1)+' (data belum lengkap)');continue}
+  $('msg').textContent='Menghitung laga '+(i+1)+' dari '+rows.length+'…';
   await new Promise(z=>setTimeout(z,30));
-  show(ui[n],sim(v));
+  const [bh,ba]=T.lambda(v);show(ui[i],bh,ba,sim(bh,ba,v.unc,v.rho));
  }
- $('run').disabled=false;
- $('msg').textContent=skip.length?'Laga '+skip.join(', ')+' dilewati. Lengkapi nama tim dan angkanya.':rows.length?'Selesai.':'Belum ada laga. Tambahkan dulu.';
+ busy(false);$('list').inert=false;
+ $('msg').textContent=skip.length?'Dilewati: '+skip.join(', ')+'.':rows.length?'Selesai.':'Belum ada laga. Klik + Tambah Laga.';
 };
-$('add').onclick=()=>{data.push(full(['','','1,58','1,25']));save();draw()};
-$('reset').onclick=()=>{data=sample.map(full);save();draw()};
+$('add').onclick=()=>{data.push({t:'',n:'5'});save();draw()};
 $('imp').onclick=()=>{
  const rows=$('paste').value.split('\n').filter(l=>l.trim()).map(l=>l.split('\t'));
- if(!rows.length||rows.some(c=>c.length<8)){$('msg').textContent='Data belum terbaca. Salin minimal kolom A sampai H langsung dari spreadsheet.';return}
- data=rows.map(c=>full([...c.slice(0,8),...c.slice(17,23)]));save();draw();$('msg').textContent=data.length+' laga dimasukkan.';
+ if(!rows.length||rows.some(c=>c.length<8)){$('msg').textContent='Data belum terbaca. Salin minimal kolom A sampai H.';return}
+ const K=['h','a','lh','la','gh','kh','ga','ka'],K2=['skh','ska','fh','fa','unc','rho'];
+ data=rows.map(c=>{const r={t:'dom',n:'5'};K.forEach((k,i)=>r[k]=c[i].trim());K2.forEach((k,i)=>r[k]=(c[17+i]??'').trim());return r});
+ save();draw();$('msg').textContent=data.length+' laga dimasukkan.';
 };
 draw();
 </script>
