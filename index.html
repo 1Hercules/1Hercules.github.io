@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Monte Carlo Sepak Bola</title>
+<meta name="claude:search" content="Kalkulator probabilitas pertandingan sepak bola dengan simulasi Monte Carlo. Masukkan rata-rata liga dan gol lima laga terakhir untuk melihat peluang 1X2, over/under 2,5, BTTS, dan odds wajar.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3ee;--card:#fff;--ink:#10251a;--mut:#566b5e;--line:#c6d3c9;--h:#14713f;--x:#b9c4bc;--a:#1f4fa8;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1a12;--card:#16261c;--ink:#e8f1ea;--mut:#9db2a4;--line:#304638;--h:#3fae72;--x:#52655a;--a:#6c97e8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1a12;--card:#16261c;--ink:#e8f1ea;--mut:#9db2a4;--line:#304638;--h:#3fae72;--x:#52655a;--a:#6c97e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px}
+h1,h2{font-family:'Barlow Condensed',Impact,sans-serif;margin:0;line-height:1.1}
+h1{font-size:38px}h2{font-size:24px}
+p{color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:14px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}
+label{font-size:13px;color:var(--mut)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px}
+button{font:600 15px Barlow,sans-serif;padding:9px 14px;border-radius:4px;border:1px solid var(--h);background:none;color:var(--ink);cursor:pointer}
+#run{background:var(--h);color:var(--card)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+summary{cursor:pointer;color:var(--mut)}
+.bar{display:flex;height:16px;margin:10px 0}
+.t{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>Kalkulator Monte Carlo</h1>
+<p>50.000 simulasi per laga. Isi gol sebagai total dari 5 laga terakhir (tuan rumah: laga kandang, tamu: laga tandang).</p>
+<div id="list"></div>
+<div class="row">
+<button id="add">Tambah laga</button>
+<button id="run">Jalankan simulasi</button>
+<button id="reset">Kembalikan contoh</button>
+</div>
+<details style="margin:14px 0"><summary>Tempel dari spreadsheet</summary>
+<p>Salin kolom A sampai H (atau A sampai W) tanpa baris judul, lalu tempel di sini. Isinya akan mengganti semua laga.</p>
+<textarea id="paste" rows="4" aria-label="Data dari spreadsheet"></textarea>
+<button id="imp">Masukkan data</button></details>
+<p id="msg" role="status"></p>
+<div id="out"></div>
+<p>Hasil adalah perkiraan model, bukan jaminan hasil pertandingan. Angka sedikit berubah tiap dijalankan.</p>
+</main>
+<script>
+const F=[['Tim tuan rumah'],['Tim tamu'],['Rata gol liga kandang'],['Rata gol liga tandang'],['Gol tuan rumah'],['Kebobolan tuan rumah'],['Gol tamu'],['Kebobolan tamu'],['Skuad tuan rumah',1],['Skuad tamu',1],['Kebugaran tuan rumah',1],['Kebugaran tamu',1],['Ketidakpastian λ',.18],['Rho Dixon-Coles',-.08]];
+const sample=[['Ast Villa','Leeds Utd','1,58','1,25',7,6,4,5],['Everton','Sunderland','1,58','1,25',9,7,2,6],['Fulham','Brighton','1,58','1,25',3,6,2,3],['Ipswich','Brentford','1,58','1,25',6,9,9,6],['Spurs','Bournemouth','1,58','1,25',9,3,9,11]];
+const $=id=>document.getElementById(id),KEY='mc-laga';
+const full=r=>F.map((f,i)=>String(r[i]??''));
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY)).map(full)}catch(e){}
+if(!data||!data.length)data=sample.map(full);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(t,txt,p){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(p)p.append(e);return e}
+function draw(){
+ $('list').textContent='';
+ data.forEach((r,n)=>{
+  const s=el('section',null,$('list'));el('h2','Laga '+(n+1),s);
+  const g=el('div',null,s);g.className='g';
+  const d=el('details',null,s);el('summary','Faktor tambahan (opsional)',d);
+  const g2=el('div',null,d);g2.className='g';
+  F.forEach((f,i)=>{
+   const l=el('label',f[0],i<8?g:g2),x=el('input',null,l);
+   x.value=r[i];if(i>1)x.inputMode=i==13?'text':'decimal';
+   if(f[1]!=null)x.placeholder=String(f[1]).replace('.',',');
+   x.oninput=()=>{r[i]=x.value;save();$('out').textContent=''};
+  });
+  const b=el('button','Hapus laga',s);b.onclick=()=>{data.splice(n,1);save();draw();$('out').textContent=''};
+ });
+}
+const num=v=>v.trim()===''?NaN:Number(v.trim().replace(',','.'));
+function normal(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function gamma(k,s){
+ if(k<=0)return 0;
+ if(k<1)return gamma(k+1,s)*Math.pow(Math.random(),1/k);
+ const d=k-1/3,c=1/Math.sqrt(9*d);
+ for(;;){const x=normal();let v=1+c*x;if(v<=0)continue;v=v*v*v;const u=Math.random();
+  if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v*s}
+}
+function poisson(l){if(l<=0)return 0;const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1}
+function dc(h,a,lh,la,r){
+ if(!h&&!a)return Math.max(.1,1-lh*la*r);
+ if(!h&&a==1)return Math.max(.1,1+lh*r);
+ if(h==1&&!a)return Math.max(.1,1+la*r);
+ if(h==1&&a==1)return Math.max(.1,1-r);
+ return 1;
+}
+function sim(v){
+ const RC=.075,PEN=.13,KONV=.78;
+ const [lgH,lgA,gh,kh,ga,ka]=v.slice(0,6);
+ const [sh,sa,fh,fa,unc,rho]=v.slice(6);
+ const bh=(gh/5)*(ka/5)/lgH*sh*fh, ba=(ga/5)*(kh/5)/lgA*sa*fa;
+ const oh=Math.max(.05,bh-PEN*KONV), oa=Math.max(.05,ba-PEN*KONV), shape=1/(unc*unc);
+ let W=0,w1=0,wx=0,w2=0,wo=0,wb=0;
+ for(let s=0;s<50000;s++){
+  const sH=gamma(shape,oh/shape),sA=gamma(shape,oa/shape);
+  const r1h=Math.random()<RC*.35,r1a=Math.random()<RC*.35;
+  let h=sH*.45,a=sA*.45;
+  if(r1h){h*=.75;a*=1.25}
+  if(r1a){a*=.75;h*=1.25}
+  const h1=poisson(h),a1=poisson(a);
+  h=sH*.55;a=sA*.55;const d=h1-a1;
+  if(d===1){h*=.94;a*=1.12}else if(d===-1){a*=.94;h*=1.12}else if(d>=2){h*=.9;a*=1.05}else if(d<=-2){a*=.9;h*=1.05}
+  const r2h=r1h||Math.random()<RC*.65,r2a=r1a||Math.random()<RC*.65;
+  if(r2h&&!r2a){h*=.62;a*=1.4}else if(r2a&&!r2h){a*=.62;h*=1.4}
+  const H=h1+poisson(h)+(Math.random()<PEN&&Math.random()<KONV?1:0);
+  const A=a1+poisson(a)+(Math.random()<PEN&&Math.random()<KONV?1:0);
+  const w=dc(H,A,bh,ba,rho);W+=w;
+  if(H>A)w1+=w;else if(H===A)wx+=w;else w2+=w;
+  if(H+A>2.5)wo+=w;
+  if(H&&A)wb+=w;
+ }
+ return {bh,ba,p:[w1,wx,w2,wo,W-wo,wb,W-wb].map(x=>x/W)};
+}
+const f2=(x,d=2)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+function show(r,res){
+ const s=el('section',null,$('out'));el('h2',r[0]+' vs '+r[1],s);
+ el('div','Perkiraan gol (λ): '+f2(res.bh)+' dan '+f2(res.ba),s);
+ const bar=el('div',null,s);bar.className='bar';bar.setAttribute('aria-hidden','true');
+ ['h','x','a'].forEach((c,i)=>{const d=el('div',null,bar);d.style.cssText=`width:${res.p[i]*100}%;background:var(--${c})`});
+ const w=el('div',null,s);w.className='t';const t=el('table',null,w);
+ const tr=(c,tag)=>{const row=el('tr',null,t);c.forEach(x=>el(tag,x,row))};
+ tr(['Pasar','Peluang','Odds wajar'],'th');
+ ['1 ('+r[0]+')','X (seri)','2 ('+r[1]+')','Over 2,5','Under 2,5','BTTS Ya','BTTS Tidak'].forEach((m,i)=>tr([m,f2(res.p[i]*100,1)+'%',res.p[i]>0?f2(1/res.p[i]):'-'],'td'));
+}
+$('run').onclick=async()=>{
+ $('out').textContent='';$('run').disabled=true;
+ const skip=[],rows=data.map(r=>r.slice());
+ for(let n=0;n<rows.length;n++){
+  const r=rows[n],v=r.slice(2).map((t,i)=>{const x=num(t),def=F[i+2][1];return def!=null&&isNaN(x)?def:x});
+  if(!(v[10]>0))v[10]=.18;
+  if(!r[0].trim()||!r[1].trim()||!(v[0]>0)||!(v[1]>0)||!v.every(Number.isFinite)||v.slice(2,10).some(x=>x<0)){skip.push(n+1);continue}
+  $('msg').textContent='Menghitung laga '+(n+1)+' dari '+rows.length+'…';
+  await new Promise(z=>setTimeout(z,30));
+  show(r,sim(v));
+ }
+ $('run').disabled=false;
+ $('msg').textContent=skip.length?'Laga '+skip.join(', ')+' dilewati. Lengkapi nama tim dan angkanya.':rows.length?'Selesai.':'Belum ada laga. Tambahkan dulu.';
+};
+$('add').onclick=()=>{data.push(full(['','','1,58','1,25']));save();draw()};
+$('reset').onclick=()=>{data=sample.map(full);save();draw();$('out').textContent=''};
+$('imp').onclick=()=>{
+ const rows=$('paste').value.split('\n').filter(l=>l.trim()).map(l=>l.split('\t'));
+ if(!rows.length||rows.some(c=>c.length<8)){$('msg').textContent='Data belum terbaca. Salin minimal kolom A sampai H langsung dari spreadsheet.';return}
+ data=rows.map(c=>full([...c.slice(0,8),...c.slice(17,23)]));save();draw();$('out').textContent='';$('msg').textContent=data.length+' laga dimasukkan.';
+};
+draw();
+</script>
+</body>
+</html>
