@@ -121,8 +121,9 @@ const TIPE={
   lambda:v=>[(v.gh/v.n/v.hk)*(v.ka/v.n/v.ak)*v.uh*(v.sh/v.sa)*v.skh*v.fh,(v.ga/v.n/v.at)*(v.kh/v.n/v.ht)*v.ua*(v.sa/v.sh)*v.ska*v.fa]}
 };
 let data=[],ui=[];
-try{localStorage.removeItem(KEY)}catch(e){}
-function save(){}
+data=[{t:'dom',n:'5'},{t:'int',n:'5'}];
+try{const x=JSON.parse(sessionStorage.getItem(KEY));if(Array.isArray(x))data=x}catch(e){}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 function el(t,txt,p){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(p)p.append(e);return e}
 function clear(u){u.lam.forEach(e=>e.textContent='–');u.pc.forEach(e=>{e.textContent='–';e.className=''});u.od.forEach(e=>e.textContent='–')}
 function draw(){
