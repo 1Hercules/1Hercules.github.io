@@ -63,6 +63,27 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 #info section{padding:20px 0;border-bottom:1px solid;border-image:linear-gradient(90deg,var(--red),#0000) 1}
 #info li{color:var(--mut);margin:3px 0}
 [hidden]{display:none!important}
+.judul{font-style:italic;font-size:12px}
+.top{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 34px;column-gap:8px}
+@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr)}}
+.aksi .x{font-size:16px;padding:0;min-height:40px}
+.row{align-items:flex-start}
+.simpan{margin-left:auto;position:relative;display:flex;flex-direction:column;align-items:flex-end}
+#sv,#ld{font:700 17px Inter,sans-serif;text-decoration:underline;padding:4px 0}
+#sv{color:var(--red)}
+#pop{position:absolute;top:100%;right:0;z-index:2;width:230px;max-height:260px;overflow:auto;background:#1f1f1f;border-radius:6px;padding:4px 12px}
+#pop div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #999}
+#pop button{font-style:normal;font-size:14px;text-align:left;padding:10px 0}
+#pop p{margin:10px 0}
+#info{max-width:860px;line-height:1.6}
+#info p{font-size:15px}
+#info b{color:#ddd}
+#info p,#info li{font-size:15px;line-height:1.65;color:var(--mut);max-width:850px}
+#info b{color:#fff}
+.it{overflow-x:auto;max-width:600px}
+.it table{height:auto}
+.it th,.it td,.it tr:last-child td{border:0;border-bottom:1px solid #333;text-align:left;padding:7px 10px 7px 0;font-size:14px;font-weight:300;white-space:normal}
+.it th{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -72,7 +93,8 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 <nav><button id="tk" aria-pressed="true">Kalkulator</button><button id="ti" aria-pressed="false">Informasi</button></nav>
 <div id="kalk">
 <div id="list"></div>
-<div class="row"><button id="run">Jalankan</button><button id="addd">+ Domestik</button><button id="addi">+ Internasional</button></div>
+<div class="row"><button id="run">Jalankan</button><button id="addd">+ Domestik</button><button id="addi">+ Internasional</button>
+<div class="simpan"><button id="sv">Menyimpan</button><button id="ld" aria-expanded="false">Memuat</button><div id="pop" hidden></div></div></div>
 <p id="msg" role="status"></p>
 <details><summary>Tempel dari spreadsheet (laga domestik)</summary>
 <p>Salin kolom A sampai H (atau A sampai W) tanpa baris judul. Isinya mengganti semua laga, memakai data 5 laga.</p>
@@ -80,32 +102,60 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 <p>Persentase di atas 60% berwarna merah. Baris bawah adalah odds wajar. Hasil adalah perkiraan model, bukan jaminan.</p>
 </div>
 <div id="info" hidden>
-<section><h2>Umum</h2><ul>
-<li><b>Avg Liga Home</b>: total gol tim tuan rumah dari seluruh laga liga musim tersebut, dibagi jumlah laga.</li>
-<li><b>Avg Liga Away</b>: total gol tim tamu dari seluruh laga liga musim tersebut, dibagi jumlah laga.</li>
-<li><b>Goal Home</b>: total gol tim kandang dalam 5 laga kandang terakhir.</li>
-<li><b>Goal Away</b>: total gol tim tandang dalam 5 laga tandang terakhir.</li>
-<li><b>Kebobolan Home</b>: total kebobolan tim kandang dalam laga kandang yang sama.</li>
-<li><b>Kebobolan Away</b>: total kebobolan tim tandang dalam laga tandang yang sama.</li>
-<li><b>λ Home / λ Away</b>: ekspektasi gol tim kandang / tandang.</li>
-<li><b>1, X, 2</b>: tuan rumah menang, seri, tamu menang.</li>
-<li><b>2,5 O / 2,5 U</b>: total gol minimal 3 / maksimal 2.</li>
-<li><b>Ya / No</b>: BTTS, apakah kedua tim mencetak gol.</li>
-<li><b>Odds</b>: odds wajar, yaitu 1 dibagi peluang.</li>
+<section><h2>Cara pakai</h2><ol>
+<li>Pilih <b>+ Domestik</b> untuk dua tim dari liga yang sama, atau <b>+ Internasional</b> untuk tim dari liga berbeda.</li>
+<li>Isi data tiap tim. Desimal boleh memakai koma, misalnya 1,58.</li>
+<li>Klik <b>Jalankan</b>. Setiap laga disimulasikan 50.000 kali.</li>
+<li><b>Menyimpan</b> mencatat semua laga di layar beserta tanggal dan jam. <b>Memuat</b> membuka daftarnya; klik tanggal untuk memuat (isian di layar akan diganti), atau ✕ untuk menghapus.</li>
+</ol><p>Simpanan hanya ada di browser dan perangkat ini. Menghapus data browser akan menghapus simpanan.</p></section>
+<section><h2>Data laga domestik</h2><ul>
+<li><b>Home / Away</b>: nama tim tuan rumah dan tamu.</li>
+<li><b>Avg Liga Home</b>: rata-rata gol tuan rumah per laga di liga musim ini. Contoh: 300 gol tuan rumah dari 190 laga = 1,58.</li>
+<li><b>Avg Liga Away</b>: rata-rata gol tim tamu per laga. Contoh: 238 gol dari 190 laga = 1,25.</li>
+<li><b>Goal Home</b>: total gol yang dicetak tim Home dalam 5 laga kandang terakhir.</li>
+<li><b>Kebobolan Home</b>: total gol yang masuk ke gawang tim Home dalam 5 laga kandang tersebut.</li>
+<li><b>Goal Away</b>: total gol yang dicetak tim Away dalam 5 laga tandang terakhir.</li>
+<li><b>Kebobolan Away</b>: total kebobolan tim Away dalam 5 laga tandang tersebut.</li>
 </ul></section>
-<section><h2>Faktor Tambahan</h2><ul>
-<li><b>Skuad Home / Away</b>: pengali λ sesuai kondisi skuad. 1 berarti lengkap; misalnya 0,90 jika pemain kunci absen.</li>
-<li><b>Kebugaran Home / Away</b>: pengali λ sesuai kelelahan. 1 berarti normal; misalnya 0,95 jika jadwal padat.</li>
-<li><b>Ketidakpastian λ</b>: besarnya variasi λ antar simulasi. Bawaan 0,18; makin besar, makin tidak pasti.</li>
-<li><b>Rho Dixon-Coles</b>: koreksi peluang skor rendah. Bawaan -0,08; nilai negatif menaikkan bobot 0-0 dan 1-1, serta menurunkan 1-0 dan 0-1.</li>
+<section><h2>Data laga internasional</h2><ul>
+<li><b>Avg Int</b>: rata-rata gol per laga di kompetisi internasional itu. Baris Home diisi rata-rata gol tuan rumah, baris Away rata-rata gol tamu.</li>
+<li><b>Power</b>: kekuatan relatif tim, 1 berarti netral. Disarankan 0,85–1,15, mengacu pada rating klub atau koefisien UEFA. Yang berpengaruh adalah perbandingan kedua tim, dan nilainya perkiraan Anda sendiri.</li>
+<li><b>Avg Liga K / T</b>: di liga domestik asal tim, kotak kiri rata-rata gol tuan rumah, kotak kanan rata-rata gol tamu.</li>
+<li><b>Goal / Kebobolan</b>: total 5 laga liga domestik terakhir. Tim Home memakai laga kandang, tim Away laga tandang.</li>
 </ul></section>
-<section><h2>Internasional</h2><ul>
-<li><b>Avg Int Home</b>: rata-rata gol tim tuan rumah per laga di kompetisi internasional tersebut.</li>
-<li><b>Avg Int Away</b>: rata-rata gol tim tamu per laga di kompetisi yang sama.</li>
-<li><b>Power</b>: kekuatan relatif tim. 1 berarti netral; disarankan 0,85–1,15, dengan acuan rating klub atau koefisien UEFA. Ini perkiraan subjektif.</li>
-<li><b>Avg Liga K / T</b>: rata-rata gol kandang dan tandang di liga domestik asal tim.</li>
-<li><b>Goal / Kebobolan</b>: total dari liga domestik tiap tim (kandang untuk Home, tandang untuk Away).</li>
-</ul></section>
+<section><h2>λ (ekspektasi gol)</h2>
+<p>λ adalah perkiraan rata-rata gol sebuah tim di laga ini, bukan tebakan skor.</p>
+<p><b>Domestik, λ Home</b> = (Goal Home ÷ 5) × (Kebobolan Away ÷ 5) ÷ Avg Liga Home. <b>λ Away</b> = (Goal Away ÷ 5) × (Kebobolan Home ÷ 5) ÷ Avg Liga Away.</p>
+<p><b>Internasional</b>: gol tiap tim dan kebobolan lawannya lebih dulu dibagi rata-rata liga asal masing-masing, lalu dikalikan Avg Int dan perbandingan Power.</p>
+<p>Keduanya kemudian dikalikan faktor Skuad dan Kebugaran.</p></section>
+<section><h2>Faktor tambahan: gambaran umum</h2>
+<p>Keempat faktor ini untuk memasukkan hal yang tidak terlihat dari data gol. Semuanya ada di <b>Faktor tambahan</b> pada tiap laga dan boleh dikosongkan; nilai bawaan akan dipakai. <b>Skuad</b> dan <b>Kebugaran</b> mengubah λ. <b>Ketidakpastian</b> dan <b>Rho</b> mengubah cara simulasinya. Angka panduan di bawah adalah patokan kasar, bukan hasil penelitian.</p></section>
+<section><h2>Skuad Home / Away (bawaan 1)</h2>
+<p>Menggambarkan kekuatan menyerang tim dengan pemain yang tersedia. Nilainya dikalikan dengan λ tim itu. Contoh: λ 1,50 × 0,90 = 1,35.</p>
+<div class="it"><table><tr><th>Kondisi</th><th>Nilai</th></tr><tr><td>Lengkap atau seperti biasanya</td><td>1,00</td></tr><tr><td>Satu pemain inti biasa absen</td><td>0,95</td></tr><tr><td>Penyerang atau pengatur serangan utama absen</td><td>0,85–0,90</td></tr><tr><td>Banyak pemain inti absen atau dirotasi</td><td>0,75–0,85</td></tr><tr><td>Pemain penting kembali setelah lama absen</td><td>1,05</td></tr></table></div>
+<p>Faktor ini hanya mengubah gol tim itu sendiri. Jika bek atau kiper utama absen, naikkan Skuad <b>lawannya</b>, misalnya menjadi 1,05–1,10. Jangan menghitung absensi yang sudah lama, karena pengaruhnya sudah masuk ke data 5 laga.</p></section>
+<section><h2>Kebugaran Home / Away (bawaan 1)</h2>
+<p>Menggambarkan pengaruh jadwal dan perjalanan. Cara kerjanya sama dengan Skuad, dan keduanya digabung. Contoh: Skuad 0,90 dan Kebugaran 0,95 membuat λ 1,50 menjadi sekitar 1,28.</p>
+<div class="it"><table><tr><th>Kondisi</th><th>Nilai</th></tr><tr><td>Istirahat 6 hari atau lebih</td><td>1,00</td></tr><tr><td>Istirahat 4–5 hari</td><td>0,97–1,00</td></tr><tr><td>Istirahat 3 hari atau kurang</td><td>0,93–0,96</td></tr><tr><td>Jadwal padat ditambah perjalanan jauh</td><td>0,90–0,93</td></tr></table></div>
+<p>Nilai dibandingkan dengan kondisi normal. Jika kedua tim sama lelahnya, dampaknya pada siapa yang menang kecil, tetapi peluang Under naik.</p></section>
+<section><h2>Ketidakpastian λ (bawaan 0,18)</h2>
+<p>λ dihitung dari sedikit laga, jadi belum tentu tepat. Karena itu, tiap simulasi memakai λ yang sedikit berbeda (distribusi Gamma). Angka ini menyatakan besarnya simpangan: 0,18 berarti sekitar 18% dari λ. Rata-ratanya tetap, hanya sebarannya yang berubah.</p>
+<div class="it"><table><tr><th>Nilai</th><th>Kisaran untuk λ 1,50 (±95%)</th><th>Dipakai saat</th></tr><tr><td>0,10</td><td>1,2–1,8</td><td>Data kuat, tim stabil</td></tr><tr><td>0,18</td><td>1,0–2,1</td><td>Kondisi normal</td></tr><tr><td>0,30</td><td>0,8–2,5</td><td>Awal musim, pelatih baru, banyak perubahan</td></tr></table></div>
+<p>Makin besar nilainya, hasil yang ekstrem (tanpa gol atau banyak gol) makin sering muncul. Ini bukan cara menaikkan peluang tim tertentu. Isian kosong atau 0 memakai 0,18.</p></section>
+<section><h2>Rho Dixon-Coles (bawaan -0,08)</h2>
+<p>Model gol biasa (Poisson) menganggap gol kedua tim tidak saling memengaruhi. Dalam pertandingan nyata, skor kecil sering menyimpang dari anggapan itu, misalnya karena kedua tim bermain aman saat masih imbang. Metode Dixon dan Coles memperbaikinya dengan memberi bobot tambahan atau pengurangan pada <b>empat skor saja</b>.</p>
+<div class="it"><table><tr><th>Skor</th><th>Rumus bobot</th></tr><tr><td>0-0</td><td>1 − (λ Home × λ Away × rho)</td></tr><tr><td>0-1</td><td>1 + (λ Home × rho)</td></tr><tr><td>1-0</td><td>1 + (λ Away × rho)</td></tr><tr><td>1-1</td><td>1 − rho</td></tr><tr><td>Skor lain</td><td>1</td></tr></table></div>
+<p>Bobot 1,08 berarti skor itu dihitung 8% lebih berat. Setelah semua simulasi selesai, peluang dibagi total bobot, sehingga pasar lain ikut bergeser sedikit.</p>
+<p>Contoh dengan λ Home 0,89 dan λ Away 0,77:</p>
+<div class="it"><table><tr><th>Rho</th><th>0-0</th><th>1-1</th><th>1-0</th><th>0-1</th></tr><tr><td>0</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><td>-0,05</td><td>+3%</td><td>+5%</td><td>−4%</td><td>−4%</td></tr><tr><td>-0,08</td><td>+5%</td><td>+8%</td><td>−6%</td><td>−7%</td></tr><tr><td>-0,15</td><td>+10%</td><td>+15%</td><td>−12%</td><td>−13%</td></tr></table></div>
+<p><b>Cara memilih:</b> pakai -0,08 untuk kondisi normal. Liga atau laga yang cenderung banyak seri bisa memakai -0,10 sampai -0,15. Jika kedua tim sangat terbuka, pakai -0,03 sampai 0. Nilai positif membalik efeknya dan jarang diperlukan. Jangan mengubah rho hanya untuk mengejar hasil yang diinginkan.</p>
+<p>Di kalkulator ini, kosong berarti -0,08. Isi <b>0</b> jika ingin mematikan koreksi.</p></section>
+<section><h2>Membaca hasil</h2><ul>
+<li><b>1 / X / 2</b>: tuan rumah menang / seri / tamu menang.</li>
+<li><b>2,5 O</b>: total 3 gol atau lebih. <b>2,5 U</b>: total 2 gol atau kurang.</li>
+<li><b>Ya / No</b>: kedua tim mencetak gol (BTTS), atau tidak.</li>
+<li>Baris atas adalah peluang, merah jika di atas 60%. Baris bawah odds wajar, yaitu 1 ÷ peluang; contoh 50% = 2,00. Ini bukan odds bandar.</li>
+</ul><p>Simulasi juga memperhitungkan kartu merah dan penalti dengan angka tetap. Hasil sedikit berubah tiap dijalankan dan bukan jaminan hasil pertandingan.</p></section>
 </div>
 </main>
 <script>
@@ -140,7 +190,7 @@ function draw(){
   const h=el('tr',null,t);['1','X','2','2,5 O','2,5 U','Ya','No'].forEach(x=>el('th',x,h));
   const a=el('tr',null,t),b=el('tr',null,t);
   for(let k=0;k<7;k++){u.pc.push(el('td',null,a));u.od.push(el('td',null,b))}
-  const ak=el('div',null,top);ak.className='aksi';const del=el('button','X',ak);el('span','Odds',ak);del.className='x';del.setAttribute('aria-label','Hapus laga '+(n+1));del.onclick=()=>{data.splice(n,1);save();draw()};
+  const ak=el('div',null,top);ak.className='aksi';const del=el('button','X',ak);del.className='x';del.setAttribute('aria-label','Hapus laga '+(n+1));del.onclick=()=>{data.splice(n,1);save();draw()};
   const d=el('details',null,s);el('summary','Faktor tambahan',d);const g2=el('div',null,d);g2.className='g';EX.forEach(k=>field(k,g2));
   clear(u);
  });
@@ -193,7 +243,7 @@ function show(u,bh,ba,res){
 }
 $('run').onclick=async()=>{
  const skip=[],rows=data.map(r=>({...r}));ui.forEach(clear);
- const busy=b=>['run','addd','addi','imp'].forEach(i=>$(i).disabled=b);busy(true);$('list').inert=true;
+ const busy=b=>['run','addd','addi','imp','sv','ld'].forEach(i=>$(i).disabled=b);busy(true);$('list').inert=true;
  for(let i=0;i<rows.length;i++){
   const r=rows[i],T=TIPE[r.t]||TIPE.dom;
   const v={};Object.keys(L).forEach(k=>{const x=num(r[k]);v[k]=DEF[k]!=null&&isNaN(x)?DEF[k]:x});
@@ -210,6 +260,27 @@ $('run').onclick=async()=>{
 const tambah=t=>{data.push({t,n:'5'});save();draw()};
 $('addd').onclick=()=>tambah('dom');$('addi').onclick=()=>tambah('int');
 const tab=info=>{$('kalk').hidden=info;$('info').hidden=!info;$('tk').setAttribute('aria-pressed',!info);$('ti').setAttribute('aria-pressed',info)};
+const SIMPAN='lp-simpan';
+function daftar(){try{const x=JSON.parse(localStorage.getItem(SIMPAN));return Array.isArray(x)?x:[]}catch(e){return []}}
+function tulis(x){try{localStorage.setItem(SIMPAN,JSON.stringify(x));return true}catch(e){return false}}
+function buka(o){$('pop').hidden=!o;$('ld').ariaExpanded=String(o);$('ld').setAttribute('aria-expanded',o)}
+function isiPop(){
+ const p=$('pop'),x=daftar();p.textContent='';
+ if(!x.length)el('p','Belum ada simpanan.',p);
+ x.forEach((it,i)=>{
+  const row=el('div',null,p),m=el('button',it.waktu,row);
+  m.title=it.laga.map(r=>(r.h||'?')+' vs '+(r.a||'?')).join(', ');
+  m.onclick=()=>{data=it.laga.map(r=>({...r}));save();draw();buka(false);$('run').onclick()};
+  const h=el('button','✕',row);h.setAttribute('aria-label','Hapus simpanan '+it.waktu);
+  h.onclick=e=>{e.stopPropagation();const y=daftar();y.splice(i,1);tulis(y);isiPop()};
+ });
+}
+$('sv').onclick=()=>{
+ if(!data.some(r=>r.h||r.a)){$('msg').textContent='Isi minimal satu nama tim sebelum menyimpan.';return}
+ const x=daftar();x.unshift({waktu:new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'medium'}),laga:data});
+ $('msg').textContent=tulis(x)?'Laga disimpan.':'Gagal menyimpan. Penyimpanan browser tidak tersedia.';isiPop();
+};
+$('ld').onclick=()=>{const o=$('ld').ariaExpanded!=='true';if(o)isiPop();buka(o)};
 $('tk').onclick=()=>tab(false);$('ti').onclick=()=>tab(true);
 $('imp').onclick=()=>{
  const rows=$('paste').value.split('\n').filter(l=>l.trim()).map(l=>l.split('\t'));
