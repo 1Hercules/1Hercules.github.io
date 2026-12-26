@@ -97,7 +97,7 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 <div class="simpan"><button id="sv">Menyimpan</button><button id="ld" aria-expanded="false">Memuat</button><div id="pop" hidden></div></div></div>
 <p id="msg" role="status"></p>
 <details><summary>Tempel dari spreadsheet (laga domestik)</summary>
-<p>Salin kolom A sampai H (atau A sampai W) tanpa baris judul. Isinya mengganti semua laga, memakai data 5 laga.</p>
+<p>Salin kolom A sampai H (atau A sampai W) tanpa baris judul. Isinya mengganti semua laga, memakai data 10 laga.</p>
 <textarea id="paste" rows="4" aria-label="Data dari spreadsheet"></textarea><button id="imp">Masukkan data</button></details>
 <p>Persentase di atas 60% berwarna merah. Baris bawah adalah odds wajar. Hasil adalah perkiraan model, bukan jaminan.</p>
 </div>
@@ -112,20 +112,20 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 <li><b>Home / Away</b>: nama tim tuan rumah dan tamu.</li>
 <li><b>Avg Liga Home</b>: rata-rata gol tuan rumah per laga di liga musim ini. Contoh: 300 gol tuan rumah dari 190 laga = 1,58.</li>
 <li><b>Avg Liga Away</b>: rata-rata gol tim tamu per laga. Contoh: 238 gol dari 190 laga = 1,25.</li>
-<li><b>Goal Home</b>: total gol yang dicetak tim Home dalam 5 laga kandang terakhir.</li>
-<li><b>Kebobolan Home</b>: total gol yang masuk ke gawang tim Home dalam 5 laga kandang tersebut.</li>
-<li><b>Goal Away</b>: total gol yang dicetak tim Away dalam 5 laga tandang terakhir.</li>
-<li><b>Kebobolan Away</b>: total kebobolan tim Away dalam 5 laga tandang tersebut.</li>
+<li><b>Goal Home</b>: total gol yang dicetak tim Home dalam 10 laga kandang terakhir.</li>
+<li><b>Kebobolan Home</b>: total gol yang masuk ke gawang tim Home dalam 10 laga kandang tersebut.</li>
+<li><b>Goal Away</b>: total gol yang dicetak tim Away dalam 10 laga tandang terakhir.</li>
+<li><b>Kebobolan Away</b>: total kebobolan tim Away dalam 10 laga tandang tersebut.</li>
 </ul></section>
 <section><h2>Data laga internasional</h2><ul>
 <li><b>Avg Int</b>: rata-rata gol per laga di kompetisi internasional itu. Baris Home diisi rata-rata gol tuan rumah, baris Away rata-rata gol tamu.</li>
 <li><b>Power</b>: kekuatan relatif tim, 1 berarti netral. Disarankan 0,85–1,15, mengacu pada rating klub atau koefisien UEFA. Yang berpengaruh adalah perbandingan kedua tim, dan nilainya perkiraan Anda sendiri.</li>
 <li><b>Avg Liga K / T</b>: di liga domestik asal tim, kotak kiri rata-rata gol tuan rumah, kotak kanan rata-rata gol tamu.</li>
-<li><b>Goal / Kebobolan</b>: total 5 laga liga domestik terakhir. Tim Home memakai laga kandang, tim Away laga tandang.</li>
+<li><b>Goal / Kebobolan</b>: total 10 laga liga domestik terakhir. Tim Home memakai laga kandang, tim Away laga tandang.</li>
 </ul></section>
 <section><h2>λ (ekspektasi gol)</h2>
 <p>λ adalah perkiraan rata-rata gol sebuah tim di laga ini, bukan tebakan skor.</p>
-<p><b>Domestik, λ Home</b> = (Goal Home ÷ 5) × (Kebobolan Away ÷ 5) ÷ Avg Liga Home. <b>λ Away</b> = (Goal Away ÷ 5) × (Kebobolan Home ÷ 5) ÷ Avg Liga Away.</p>
+<p><b>Domestik, λ Home</b> = (Goal Home ÷ 10) × (Kebobolan Away ÷ 10) ÷ Avg Liga Home. <b>λ Away</b> = (Goal Away ÷ 10) × (Kebobolan Home ÷ 10) ÷ Avg Liga Away.</p>
 <p><b>Internasional</b>: gol tiap tim dan kebobolan lawannya lebih dulu dibagi rata-rata liga asal masing-masing, lalu dikalikan Avg Int dan perbandingan Power.</p>
 <p>Keduanya kemudian dikalikan faktor Skuad dan Kebugaran.</p></section>
 <section><h2>Faktor tambahan: gambaran umum</h2>
@@ -133,7 +133,7 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 <section><h2>Skuad Home / Away (bawaan 1)</h2>
 <p>Menggambarkan kekuatan menyerang tim dengan pemain yang tersedia. Nilainya dikalikan dengan λ tim itu. Contoh: λ 1,50 × 0,90 = 1,35.</p>
 <div class="it"><table><tr><th>Kondisi</th><th>Nilai</th></tr><tr><td>Lengkap atau seperti biasanya</td><td>1,00</td></tr><tr><td>Satu pemain inti biasa absen</td><td>0,95</td></tr><tr><td>Penyerang atau pengatur serangan utama absen</td><td>0,85–0,90</td></tr><tr><td>Banyak pemain inti absen atau dirotasi</td><td>0,75–0,85</td></tr><tr><td>Pemain penting kembali setelah lama absen</td><td>1,05</td></tr></table></div>
-<p>Faktor ini hanya mengubah gol tim itu sendiri. Jika bek atau kiper utama absen, naikkan Skuad <b>lawannya</b>, misalnya menjadi 1,05–1,10. Jangan menghitung absensi yang sudah lama, karena pengaruhnya sudah masuk ke data 5 laga.</p></section>
+<p>Faktor ini hanya mengubah gol tim itu sendiri. Jika bek atau kiper utama absen, naikkan Skuad <b>lawannya</b>, misalnya menjadi 1,05–1,10. Jangan menghitung absensi yang sudah lama, karena pengaruhnya sudah masuk ke data 10 laga.</p></section>
 <section><h2>Kebugaran Home / Away (bawaan 1)</h2>
 <p>Menggambarkan pengaruh jadwal dan perjalanan. Cara kerjanya sama dengan Skuad, dan keduanya digabung. Contoh: Skuad 0,90 dan Kebugaran 0,95 membuat λ 1,50 menjadi sekitar 1,28.</p>
 <div class="it"><table><tr><th>Kondisi</th><th>Nilai</th></tr><tr><td>Istirahat 6 hari atau lebih</td><td>1,00</td></tr><tr><td>Istirahat 4–5 hari</td><td>0,97–1,00</td></tr><tr><td>Istirahat 3 hari atau kurang</td><td>0,93–0,96</td></tr><tr><td>Jadwal padat ditambah perjalanan jauh</td><td>0,90–0,93</td></tr></table></div>
@@ -171,7 +171,7 @@ const TIPE={
   lambda:v=>[(v.gh/v.n/v.hk)*(v.ka/v.n/v.ak)*v.uh*(v.sh/v.sa)*v.skh*v.fh,(v.ga/v.n/v.at)*(v.kh/v.n/v.ht)*v.ua*(v.sa/v.sh)*v.ska*v.fa]}
 };
 let data=[],ui=[];
-data=[{t:'dom',n:'5'},{t:'int',n:'5'}];
+data=[{t:'dom',n:'10'},{t:'int',n:'10'}];
 try{const x=JSON.parse(sessionStorage.getItem(KEY));if(Array.isArray(x))data=x}catch(e){}
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 function el(t,txt,p){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(p)p.append(e);return e}
@@ -247,7 +247,7 @@ $('run').onclick=async()=>{
  for(let i=0;i<rows.length;i++){
   const r=rows[i],T=TIPE[r.t]||TIPE.dom;
   const v={};Object.keys(L).forEach(k=>{const x=num(r[k]);v[k]=DEF[k]!=null&&isNaN(x)?DEF[k]:x});
-  if(!(v.unc>0))v.unc=.18;v.n=5;
+  if(!(v.unc>0))v.unc=.18;v.n=10;
   const perlu=[...T.wajib,'gh','kh','ga','ka'];
   if(!String(r.h??'').trim()||!String(r.a??'').trim()||perlu.some(k=>!(v[k]>=0))||T.wajib.some(k=>!(v[k]>0))||![...EX,...perlu].every(k=>Number.isFinite(v[k]))){skip.push('laga '+(i+1)+' (data belum lengkap)');continue}
   $('msg').textContent='Menghitung laga '+(i+1)+' dari '+rows.length+'…';
@@ -257,7 +257,7 @@ $('run').onclick=async()=>{
  busy(false);$('list').inert=false;
  $('msg').textContent=skip.length?'Dilewati: '+skip.join(', ')+'.':rows.length?'Selesai.':'Belum ada laga. Klik + Domestik atau + Internasional.';
 };
-const tambah=t=>{data.push({t,n:'5'});save();draw()};
+const tambah=t=>{data.push({t,n:'10'});save();draw()};
 $('addd').onclick=()=>tambah('dom');$('addi').onclick=()=>tambah('int');
 const tab=info=>{$('kalk').hidden=info;$('info').hidden=!info;$('tk').setAttribute('aria-pressed',!info);$('ti').setAttribute('aria-pressed',info)};
 const SIMPAN='lp-simpan';
@@ -286,7 +286,7 @@ $('imp').onclick=()=>{
  const rows=$('paste').value.split('\n').filter(l=>l.trim()).map(l=>l.split('\t'));
  if(!rows.length||rows.some(c=>c.length<8)){$('msg').textContent='Data belum terbaca. Salin minimal kolom A sampai H.';return}
  const K=['h','a','lh','la','gh','kh','ga','ka'],K2=['skh','ska','fh','fa','unc','rho'];
- data=rows.map(c=>{const r={t:'dom',n:'5'};K.forEach((k,i)=>r[k]=c[i].trim());K2.forEach((k,i)=>r[k]=(c[17+i]??'').trim());return r});
+ data=rows.map(c=>{const r={t:'dom',n:'10'};K.forEach((k,i)=>r[k]=c[i].trim());K2.forEach((k,i)=>r[k]=(c[17+i]??'').trim());return r});
  save();draw();$('msg').textContent=data.length+' laga dimasukkan.';
 };
 draw();
