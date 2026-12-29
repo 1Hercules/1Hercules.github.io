@@ -84,14 +84,68 @@ nav button[aria-pressed=true]{background:#b9b9b9;color:#111;font-weight:700}
 .it table{height:auto}
 .it th,.it td,.it tr:last-child td{border:0;border-bottom:1px solid #333;text-align:left;padding:7px 10px 7px 0;font-size:14px;font-weight:300;white-space:normal}
 .it th{color:#fff;font-weight:700}
+.judul input.info{width:140px;font-size:13px;border-bottom:1px solid #3a3a3a;font-style:normal}
+.pilih{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pilih select{margin:0;padding:8px;border:1px solid #444;border-radius:4px;max-width:100%;appearance:auto;background:#1d1d1d;color:#fff}
+header{background:linear-gradient(90deg,#0b0909,#6e151a);padding:20px 0}
+header+div{background:linear-gradient(90deg,var(--red),#121010)}
+.hd{max-width:1010px;margin:auto;padding:0 16px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hd h1{font-size:34px}
+.hd span{margin-left:auto;font-weight:600;color:#ddd}
+#cari{flex:1;min-width:200px;max-width:480px;background:#000;color:#fff;border:1px solid #000;border-radius:99px;padding:13px 24px;font:300 14px Inter,sans-serif}
+nav{justify-content:center}
+nav button[aria-pressed=true]{background:none;color:#fff}
+.jdl{font:700 28px Inter,sans-serif;margin:0}
+#jml{margin:0 0 14px;font-size:15px}
+.hm{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start}
+.hm aside{background:#000;border-radius:3px;height:360px;display:grid;place-items:center;font-size:20px;color:var(--mut)}
+@media(max-width:860px){.hm{grid-template-columns:minmax(0,1fr)}.hm aside{height:120px}}
+#hari{display:grid;grid-template-columns:repeat(4,1fr);background:#1f1f1f;border-radius:3px;margin-bottom:14px}
+#hari button{font:300 14px Inter,sans-serif;padding:14px 4px;border-radius:3px}
+#hari button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.lgx{margin-bottom:14px}
+.kp,.br{display:grid;width:100%;align-items:center;background:#1f1f1f;color:#fff;font:300 14px Inter,sans-serif;padding:11px 16px;border:0;text-align:left}
+.kp{display:block;font-style:italic;color:var(--mut);padding:16px}
+.kp::before{content:"▶";display:inline-block;margin-right:8px;font-style:normal;font-size:10px;transition:transform .25s}
+[aria-expanded=true].kp::before{transform:rotate(90deg)}
+.br{grid-template-columns:46px minmax(0,1fr) 46px 28px 46px minmax(0,1fr) repeat(3,52px) 20px;gap:8px;margin-top:2px;text-align:center}
+.br .kiri{text-align:right}.br .kanan{text-align:left}
+.lm{border-radius:6px;padding:5px 0;font-weight:700}
+.pn{transition:transform .25s}
+.br[aria-expanded=true] .pn{transform:rotate(90deg)}
+.lipat{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility .3s}
+.lipat.buka{grid-template-rows:1fr;visibility:visible}
+.lipat>div{overflow:hidden;min-height:0}
+.rinci{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;padding:10px;font-style:italic;font-size:12px;color:var(--mut);text-align:center}
+.rinci p{margin:3px 0;font-size:12px;display:grid;grid-template-columns:repeat(3,58px)}
+.rinci button{font-size:12px}
+@media(max-width:600px){.br{grid-template-columns:40px minmax(0,1fr) 42px 20px 42px minmax(0,1fr) 14px;padding:10px 8px;gap:5px;font-size:13px}.br .od{grid-row:2;margin-top:6px}.br .o1{grid-column:2/4}.br .o2{grid-column:4/5}.br .o3{grid-column:5/7}.br .pn{grid-column:7;grid-row:1}}
+button,input,select,summary{transition:background-color .2s,color .2s,border-color .2s,transform .12s,filter .2s,opacity .2s}
+button:hover{filter:brightness(1.25)}
+button:active{transform:scale(.97)}
+.br:active,.kp:active{transform:none}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#home,#kalk,#info,#hasil>*,#list>section,#daftar{animation:muncul .3s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pilih{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pilih select{margin:0;padding:10px;border:1px solid #444;border-radius:4px;max-width:100%;appearance:auto;background:#1d1d1d;color:#fff}
+#jt{background:var(--red);color:#fff;font-style:normal;border-radius:2px;padding:10px 16px}
+#jt:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><h1>Lafonte Pronto</h1><div>By 1Hercules</div></div></header>
+<header><div class="hd"><h1>Lafonte Pronto</h1><input id="cari" type="search" placeholder="Cari Nama Tim atau Liga" aria-label="Cari nama tim atau liga"><span>By 1Hercules</span></div></header>
 <div></div>
 <main class="wrap">
-<nav><button id="tk" aria-pressed="true">Kalkulator</button><button id="ti" aria-pressed="false">Informasi</button></nav>
-<div id="kalk">
+<nav><button id="th" aria-pressed="true">Home</button><button id="tk" aria-pressed="false">Calculator</button><button id="ti" aria-pressed="false">Informations</button></nav>
+<div id="home">
+<h2 class="jdl">Stats &amp; Predictions</h2>
+<p id="jml"></p>
+<div class="hm"><div><div id="hari"></div><div id="hasil"></div></div><aside>Ads</aside></div>
+</div>
+<div id="kalk" hidden>
+<div class="pilih"><select id="jl" aria-label="Pilih liga"></select><select id="jm" aria-label="Pilih jadwal"></select><button id="jt">+ Muat laga</button></div>
+<p id="js">Memuat jadwal…</p>
 <div id="list"></div>
 <div class="row"><button id="run">Jalankan</button><button id="addd">+ Domestik</button><button id="addi">+ Internasional</button>
 <div class="simpan"><button id="sv">Menyimpan</button><button id="ld" aria-expanded="false">Memuat</button><div id="pop" hidden></div></div></div>
@@ -182,6 +236,7 @@ function draw(){
   const T=TIPE[r.t]||TIPE.dom,s=el('section',null,$('list'));s.className='m';
   const u={lam:[],pc:[],od:[]};ui.push(u);
   const jd=el('div',null,s);jd.className='judul';el('div',r.t==='int'?'Internasional':'Domestik',jd);
+  [['liga','text','Nama liga'],['tgl','date','Tanggal laga'],['jam','time','Jam laga']].forEach(([k,tp,nm])=>{const x=el('input',null,jd);x.type=tp;x.className='info';x.placeholder=nm;x.setAttribute('aria-label',nm);x.value=r[k]??(k==='tgl'?iso(0):'');x.oninput=()=>{r[k]=x.value;save()}});
   const field=(k,parent,teks)=>{const l=teks===''?parent:el('label',teks||L[k],parent),x=el('input',null,l);if(teks==='')x.setAttribute('aria-label',L[k]);if(k==='h'||k==='a')l.className='nama';else x.inputMode=k==='rho'?'text':'decimal';x.value=r[k]??'';if(DEF[k]!=null)x.placeholder=String(DEF[k]).replace('.',',');x.oninput=()=>{r[k]=x.value;save();clear(u)}};
   const top=el('div',null,s);top.className='top';
   const g=el('div',null,top);g.className='in';g.style.setProperty('--kol',T.kol);
@@ -252,14 +307,57 @@ $('run').onclick=async()=>{
   if(!String(r.h??'').trim()||!String(r.a??'').trim()||perlu.some(k=>!(v[k]>=0))||T.wajib.some(k=>!(v[k]>0))||![...EX,...perlu].every(k=>Number.isFinite(v[k]))){skip.push('laga '+(i+1)+' (data belum lengkap)');continue}
   $('msg').textContent='Menghitung laga '+(i+1)+' dari '+rows.length+'…';
   await new Promise(z=>setTimeout(z,30));
-  const [bh,ba]=T.lambda(v);show(ui[i],bh,ba,sim(bh,ba,v.unc,v.rho));
+  const [bh,ba]=T.lambda(v);const res=sim(bh,ba,v.unc,v.rho);show(ui[i],bh,ba,res);catat(r,bh,ba,res.p);
  }
- busy(false);$('list').inert=false;
+ busy(false);$('list').inert=false;home();
  $('msg').textContent=skip.length?'Dilewati: '+skip.join(', ')+'.':rows.length?'Selesai.':'Belum ada laga. Klik + Domestik atau + Internasional.';
 };
 const tambah=t=>{data.push({t,n:'5'});save();draw()};
 $('addd').onclick=()=>tambah('dom');$('addi').onclick=()=>tambah('int');
-const tab=info=>{$('kalk').hidden=info;$('info').hidden=!info;$('tk').setAttribute('aria-pressed',!info);$('ti').setAttribute('aria-pressed',info)};
+const RIWAYAT='lp-home';
+let hari=iso(0);
+function iso(d){const x=new Date();x.setDate(x.getDate()+d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function riwayat(){try{const x=JSON.parse(localStorage.getItem(RIWAYAT));return Array.isArray(x)?x:[]}catch(e){return[]}}
+function simpanRiwayat(x){try{localStorage.setItem(RIWAYAT,JSON.stringify(x.slice(0,300)))}catch(e){}}
+function catat(r,bh,ba,p){
+ const m={t:r.t,liga:String(r.liga??'').trim()||(r.t==='int'?'Internasional':'Domestik'),tgl:r.tgl||iso(0),jam:r.jam||'',h:r.h.trim(),a:r.a.trim(),bh,ba,p};
+ m.id=[m.tgl,m.t,m.h,m.a].join('|').toLowerCase();
+ simpanRiwayat([m,...riwayat().filter(x=>x.id!==m.id)]);
+}
+const terbuka=new Set(),tutup=new Set();
+const warna=v=>v>=2?'#007a42':v>=1.6?'#2f6614':v>=1.2?'#7d6400':v>=.8?'#83320a':'#7d0000';
+function home(){
+ const tabHari=$('hari'),box=$('hasil'),q=String($('cari').value||'').trim().toLowerCase();
+ if(!tabHari.dataset.siap){tabHari.dataset.siap='1';[[iso(-1),'Kemarin'],[iso(0),'Hari ini'],[iso(1),'Besok'],['','Semua']].forEach(([d,n])=>{const b=el('button',n,tabHari);b.dataset.d=d;b.onclick=()=>{hari=d;home()}})}
+ Array.from(tabHari.children).forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===hari));
+ box.textContent='';
+ const semua=riwayat().filter(m=>(!hari||m.tgl===hari)&&(m.liga+' '+m.h+' '+m.a).toLowerCase().includes(q)).sort((x,y)=>(x.tgl+(x.jam||'')).localeCompare(y.tgl+(y.jam||'')));
+ const label=hari===iso(0)?' Hari Ini':hari===iso(-1)?' Kemarin':hari===iso(1)?' Besok':'';
+ $('jml').textContent=semua.length+' Laga'+label;
+ if(!semua.length){el('p','Belum ada laga di sini. Hitung laga di halaman Calculator, lalu hasilnya muncul otomatis.',box);return}
+ const lipat=(tombol,induk,buka,ubah)=>{const w=el('div',null,induk),isi=el('div',null,w);const set=b=>{w.className=b?'lipat buka':'lipat';tombol.setAttribute('aria-expanded',b)};set(buka);tombol.onclick=()=>{const b=tombol.getAttribute('aria-expanded')!=='true';set(b);ubah(b)};return isi};
+ [...new Set(semua.map(m=>m.liga))].forEach(liga=>{
+  const k=el('section',null,box);k.className='lgx';const kp=el('button',liga,k);kp.className='kp';
+  const badan=lipat(kp,k,!tutup.has(liga),b=>b?tutup.delete(liga):tutup.add(liga));
+  semua.filter(m=>m.liga===liga).forEach(m=>{
+   const br=el('button',null,badan);br.className='br';
+   el('span',m.jam||m.tgl.slice(8)+'/'+m.tgl.slice(5,7),br);el('span',m.h,br).className='kiri';
+   const lm=v=>{const e=el('span',v.toFixed(2),br);e.className='lm';e.style.background=warna(v)};
+   lm(m.bh);el('span','vs',br);lm(m.ba);el('span',m.a,br).className='kanan';
+   [0,1,2].forEach(i=>el('span',f2(1/m.p[i]),br).className='od o'+(i+1));
+   el('span','▶',br).className='pn';
+   const isi=lipat(br,badan,terbuka.has(m.id),b=>b?terbuka.add(m.id):terbuka.delete(m.id));
+   const r=el('div',null,isi);r.className='rinci';
+   const persen=i=>f2(m.p[i]*100,0)+'%';
+   const blok=rows=>{const d=el('div',null,r);rows.forEach(c=>{const p=el('p',null,d);c.forEach(t=>el('span',t,p))})};
+   blok([['O 2,5',persen(3),f2(1/m.p[3])],['U 2,5',persen(4),f2(1/m.p[4])]]);
+   blok([['BTTS Ya',persen(5),f2(1/m.p[5])],['BTTS No',persen(6),f2(1/m.p[6])]]);
+   blok([['1','X','2'],[persen(0),persen(1),persen(2)]]);
+   const h=el('button','Hapus',r);h.onclick=()=>{simpanRiwayat(riwayat().filter(x=>x.id!==m.id));home()};
+  });
+ });
+}
+const tab=n=>{[['home','th'],['kalk','tk'],['info','ti']].forEach(([sec,b])=>{$(sec).hidden=sec!==n;$(b).setAttribute('aria-pressed',sec===n)});if(n==='home')home()};
 const SIMPAN='lp-simpan';
 function daftar(){try{const x=JSON.parse(localStorage.getItem(SIMPAN));return Array.isArray(x)?x:[]}catch(e){return []}}
 function tulis(x){try{localStorage.setItem(SIMPAN,JSON.stringify(x));return true}catch(e){return false}}
@@ -281,7 +379,7 @@ $('sv').onclick=()=>{
  $('msg').textContent=tulis(x)?'Laga disimpan.':'Gagal menyimpan. Penyimpanan browser tidak tersedia.';isiPop();
 };
 $('ld').onclick=()=>{const o=$('ld').ariaExpanded!=='true';if(o)isiPop();buka(o)};
-$('tk').onclick=()=>tab(false);$('ti').onclick=()=>tab(true);
+$('th').onclick=()=>tab('home');$('tk').onclick=()=>tab('kalk');$('ti').onclick=()=>tab('info');$('cari').oninput=()=>{if($('home').hidden)tab('home');else home()};home();
 $('imp').onclick=()=>{
  const rows=$('paste').value.split('\n').filter(l=>l.trim()).map(l=>l.split('\t'));
  if(!rows.length||rows.some(c=>c.length<8)){$('msg').textContent='Data belum terbaca. Salin minimal kolom A sampai H.';return}
@@ -290,6 +388,37 @@ $('imp').onclick=()=>{
  save();draw();$('msg').textContent=data.length+' laga dimasukkan.';
 };
 draw();
+const URL_JADWAL='https://raw.githubusercontent.com/1Hercules/1Hercules.github.io/main/jadwal.json';
+let jadwal=[];
+const lokal=w=>{const x=new Date(w);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const jamLaga=w=>{const x=new Date(w);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+function isiLaga(){
+ const s=$('jm');s.textContent='';
+ jadwal.forEach((m,i)=>{if(m.liga===$('jl').value){const o=el('option',lokal(m.waktu).slice(5).split('-').reverse().join('/')+' '+jamLaga(m.waktu)+' · '+m.h+' vs '+m.a,s);o.value=i}});
+ s.value=String(jadwal.findIndex(m=>m.liga===$('jl').value));
+}
+async function muatJadwal(){
+ $('jt').disabled=true;
+ try{
+  const res=await fetch(URL_JADWAL,{cache:'no-store'});if(!res.ok)throw 0;
+  const j=await res.json();
+  jadwal=j.laga.filter(m=>lokal(m.waktu)>=iso(0)).sort((x,y)=>x.waktu.localeCompare(y.waktu));
+  const s=$('jl');s.textContent='';const nama=[...new Set(jadwal.map(m=>m.liga))];
+  nama.forEach(n=>{el('option',n,s).value=n});s.value=nama[0]??'';isiLaga();
+  $('jt').disabled=!jadwal.length;
+  $('js').textContent=(jadwal.length?'Data: football-data.org, diperbarui ':'Tidak ada jadwal mendatang. Diperbarui ')+new Date(j.diperbarui).toLocaleString('id-ID')+'.';
+ }catch(e){$('js').textContent='Jadwal belum tersedia. Laga tetap bisa diisi manual.'}
+}
+$('jl').onchange=isiLaga;
+$('jt').onclick=()=>{
+ const m=jadwal[$('jm').value];if(!m||$('jm').value==='')return;
+ const t=m.kode==='CL'?'int':'dom',isi={h:m.h,a:m.a,liga:m.liga,tgl:lokal(m.waktu),jam:jamLaga(m.waktu)};
+ if(data.some(r=>r.h===isi.h&&r.a===isi.a&&r.tgl===isi.tgl)){$('msg').textContent='Laga itu sudah ada di daftar.';return}
+ const kosong=data.find(r=>r.t===t&&!String(r.h??'').trim()&&!String(r.a??'').trim());
+ if(kosong)Object.assign(kosong,isi);else data.push({t,n:'5',...isi});
+ save();draw();$('msg').textContent=m.h+' vs '+m.a+' ditambahkan. Lengkapi datanya, lalu klik Jalankan.';
+};
+muatJadwal();
 </script>
 </body>
 </html>
